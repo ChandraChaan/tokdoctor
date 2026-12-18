@@ -1,0 +1,46 @@
+{
+  "name": "tokdoctor",
+  "version": "0.1.0",
+  "description": "See where your AI coding tokens go, find the waste, and fix it. Works with Claude Code and Codex. Runs fully on your machine.",
+  "type": "module",
+  "bin": {
+    "tokdoctor": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "dev": "tsc -p . --watch",
+    "test": "npm run build && node --test test/tokdoctor.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "claude-code",
+    "codex",
+    "tokens",
+    "ai",
+    "llm",
+    "cost",
+    "usage",
+    "flutter",
+    "cli"
+  ],
+  "author": "Chandra Obula Reddy (https://github.com/ChandraChaan)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ChandraChaan/tokdoctor.git"
+  },
+  "homepage": "https://github.com/ChandraChaan/tokdoctor#readme",
+  "bugs": "https://github.com/ChandraChaan/tokdoctor/issues",
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3"
+  }
+}
