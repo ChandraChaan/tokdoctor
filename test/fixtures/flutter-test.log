@@ -1,0 +1,254 @@
+Resolving dependencies...
+Got dependencies!
+Downloading packages...
+00:01 +1: /Users/dev/app/test/widget_1_test.dart: renders item 1
+00:02 +2: /Users/dev/app/test/widget_2_test.dart: renders item 2
+00:03 +3: /Users/dev/app/test/widget_3_test.dart: renders item 3
+00:04 +4: /Users/dev/app/test/widget_4_test.dart: renders item 4
+00:05 +5: /Users/dev/app/test/widget_5_test.dart: renders item 5
+00:06 +6: /Users/dev/app/test/widget_6_test.dart: renders item 6
+00:07 +7: /Users/dev/app/test/widget_7_test.dart: renders item 7
+00:08 +8: /Users/dev/app/test/widget_8_test.dart: renders item 8
+00:09 +9: /Users/dev/app/test/widget_9_test.dart: renders item 9
+00:10 +10: /Users/dev/app/test/widget_10_test.dart: renders item 10
+00:11 +11: /Users/dev/app/test/widget_11_test.dart: renders item 11
+00:12 +12: /Users/dev/app/test/widget_12_test.dart: renders item 12
+00:13 +13: /Users/dev/app/test/widget_13_test.dart: renders item 13
+00:14 +14: /Users/dev/app/test/widget_14_test.dart: renders item 14
+00:15 +15: /Users/dev/app/test/widget_15_test.dart: renders item 15
+00:16 +16: /Users/dev/app/test/widget_16_test.dart: renders item 16
+00:17 +17: /Users/dev/app/test/widget_0_test.dart: renders item 17
+00:18 +18: /Users/dev/app/test/widget_1_test.dart: renders item 18
+00:19 +19: /Users/dev/app/test/widget_2_test.dart: renders item 19
+00:20 +20: /Users/dev/app/test/widget_3_test.dart: renders item 20
+00:21 +21: /Users/dev/app/test/widget_4_test.dart: renders item 21
+00:22 +22: /Users/dev/app/test/widget_5_test.dart: renders item 22
+00:23 +23: /Users/dev/app/test/widget_6_test.dart: renders item 23
+00:24 +24: /Users/dev/app/test/widget_7_test.dart: renders item 24
+00:25 +25: /Users/dev/app/test/widget_8_test.dart: renders item 25
+00:26 +26: /Users/dev/app/test/widget_9_test.dart: renders item 26
+00:27 +27: /Users/dev/app/test/widget_10_test.dart: renders item 27
+00:28 +28: /Users/dev/app/test/widget_11_test.dart: renders item 28
+00:29 +29: /Users/dev/app/test/widget_12_test.dart: renders item 29
+00:30 +30: /Users/dev/app/test/widget_13_test.dart: renders item 30
+00:31 +31: /Users/dev/app/test/widget_14_test.dart: renders item 31
+00:32 +32: /Users/dev/app/test/widget_15_test.dart: renders item 32
+00:33 +33: /Users/dev/app/test/widget_16_test.dart: renders item 33
+00:34 +34: /Users/dev/app/test/widget_0_test.dart: renders item 34
+00:35 +35: /Users/dev/app/test/widget_1_test.dart: renders item 35
+00:36 +36: /Users/dev/app/test/widget_2_test.dart: renders item 36
+00:37 +37: /Users/dev/app/test/widget_3_test.dart: renders item 37
+00:38 +38: /Users/dev/app/test/widget_4_test.dart: renders item 38
+00:39 +39: /Users/dev/app/test/widget_5_test.dart: renders item 39
+00:40 +40: /Users/dev/app/test/widget_6_test.dart: renders item 40
+00:41 +41: /Users/dev/app/test/widget_7_test.dart: renders item 41
+00:42 +42: /Users/dev/app/test/widget_8_test.dart: renders item 42
+00:43 +43: /Users/dev/app/test/widget_9_test.dart: renders item 43
+00:44 +44: /Users/dev/app/test/widget_10_test.dart: renders item 44
+00:45 +45: /Users/dev/app/test/widget_11_test.dart: renders item 45
+00:46 +46: /Users/dev/app/test/widget_12_test.dart: renders item 46
+00:47 +47: /Users/dev/app/test/widget_13_test.dart: renders item 47
+00:48 +48: /Users/dev/app/test/widget_14_test.dart: renders item 48
+00:49 +49: /Users/dev/app/test/widget_15_test.dart: renders item 49
+00:50 +50: /Users/dev/app/test/widget_16_test.dart: renders item 50
+00:51 +51: /Users/dev/app/test/widget_0_test.dart: renders item 51
+00:52 +52: /Users/dev/app/test/widget_1_test.dart: renders item 52
+00:53 +53: /Users/dev/app/test/widget_2_test.dart: renders item 53
+00:54 +54: /Users/dev/app/test/widget_3_test.dart: renders item 54
+00:55 +55: /Users/dev/app/test/widget_4_test.dart: renders item 55
+00:56 +56: /Users/dev/app/test/widget_5_test.dart: renders item 56
+00:57 +57: /Users/dev/app/test/widget_6_test.dart: renders item 57
+00:58 +58: /Users/dev/app/test/widget_7_test.dart: renders item 58
+00:59 +59: /Users/dev/app/test/widget_8_test.dart: renders item 59
+00:00 +60: /Users/dev/app/test/widget_9_test.dart: renders item 60
+00:01 +61: /Users/dev/app/test/widget_10_test.dart: renders item 61
+00:02 +62: /Users/dev/app/test/widget_11_test.dart: renders item 62
+00:03 +63: /Users/dev/app/test/widget_12_test.dart: renders item 63
+00:04 +64: /Users/dev/app/test/widget_13_test.dart: renders item 64
+00:05 +65: /Users/dev/app/test/widget_14_test.dart: renders item 65
+00:06 +66: /Users/dev/app/test/widget_15_test.dart: renders item 66
+00:07 +67: /Users/dev/app/test/widget_16_test.dart: renders item 67
+00:08 +68: /Users/dev/app/test/widget_0_test.dart: renders item 68
+00:09 +69: /Users/dev/app/test/widget_1_test.dart: renders item 69
+00:10 +70: /Users/dev/app/test/widget_2_test.dart: renders item 70
+00:11 +71: /Users/dev/app/test/widget_3_test.dart: renders item 71
+00:12 +72: /Users/dev/app/test/widget_4_test.dart: renders item 72
+00:13 +73: /Users/dev/app/test/widget_5_test.dart: renders item 73
+00:14 +74: /Users/dev/app/test/widget_6_test.dart: renders item 74
+00:15 +75: /Users/dev/app/test/widget_7_test.dart: renders item 75
+00:16 +76: /Users/dev/app/test/widget_8_test.dart: renders item 76
+00:17 +77: /Users/dev/app/test/widget_9_test.dart: renders item 77
+00:18 +78: /Users/dev/app/test/widget_10_test.dart: renders item 78
+00:19 +79: /Users/dev/app/test/widget_11_test.dart: renders item 79
+00:20 +80: /Users/dev/app/test/widget_12_test.dart: renders item 80
+00:21 +81: /Users/dev/app/test/widget_13_test.dart: renders item 81
+00:22 +82: /Users/dev/app/test/widget_14_test.dart: renders item 82
+00:23 +83: /Users/dev/app/test/widget_15_test.dart: renders item 83
+00:24 +84: /Users/dev/app/test/widget_16_test.dart: renders item 84
+00:25 +85: /Users/dev/app/test/widget_0_test.dart: renders item 85
+00:26 +86: /Users/dev/app/test/widget_1_test.dart: renders item 86
+00:27 +87: /Users/dev/app/test/widget_2_test.dart: renders item 87
+00:28 +88: /Users/dev/app/test/widget_3_test.dart: renders item 88
+00:29 +89: /Users/dev/app/test/widget_4_test.dart: renders item 89
+00:30 +90: /Users/dev/app/test/widget_5_test.dart: renders item 90
+00:31 +91: /Users/dev/app/test/widget_6_test.dart: renders item 91
+00:32 +92: /Users/dev/app/test/widget_7_test.dart: renders item 92
+00:33 +93: /Users/dev/app/test/widget_8_test.dart: renders item 93
+00:34 +94: /Users/dev/app/test/widget_9_test.dart: renders item 94
+00:35 +95: /Users/dev/app/test/widget_10_test.dart: renders item 95
+00:36 +96: /Users/dev/app/test/widget_11_test.dart: renders item 96
+00:37 +97: /Users/dev/app/test/widget_12_test.dart: renders item 97
+00:38 +98: /Users/dev/app/test/widget_13_test.dart: renders item 98
+00:39 +99: /Users/dev/app/test/widget_14_test.dart: renders item 99
+00:40 +100: /Users/dev/app/test/widget_15_test.dart: renders item 100
+00:41 +101: /Users/dev/app/test/widget_16_test.dart: renders item 101
+00:42 +102: /Users/dev/app/test/widget_0_test.dart: renders item 102
+00:43 +103: /Users/dev/app/test/widget_1_test.dart: renders item 103
+00:44 +104: /Users/dev/app/test/widget_2_test.dart: renders item 104
+00:45 +105: /Users/dev/app/test/widget_3_test.dart: renders item 105
+00:46 +106: /Users/dev/app/test/widget_4_test.dart: renders item 106
+00:47 +107: /Users/dev/app/test/widget_5_test.dart: renders item 107
+00:48 +108: /Users/dev/app/test/widget_6_test.dart: renders item 108
+00:49 +109: /Users/dev/app/test/widget_7_test.dart: renders item 109
+00:50 +110: /Users/dev/app/test/widget_8_test.dart: renders item 110
+00:51 +111: /Users/dev/app/test/widget_9_test.dart: renders item 111
+00:52 +112: /Users/dev/app/test/widget_10_test.dart: renders item 112
+00:53 +113: /Users/dev/app/test/widget_11_test.dart: renders item 113
+00:54 +114: /Users/dev/app/test/widget_12_test.dart: renders item 114
+00:55 +115: /Users/dev/app/test/widget_13_test.dart: renders item 115
+00:56 +116: /Users/dev/app/test/widget_14_test.dart: renders item 116
+00:57 +117: /Users/dev/app/test/widget_15_test.dart: renders item 117
+00:58 +118: /Users/dev/app/test/widget_16_test.dart: renders item 118
+00:59 +119: /Users/dev/app/test/widget_0_test.dart: renders item 119
+00:00 +120: /Users/dev/app/test/widget_1_test.dart: renders item 120
+00:01 +121: /Users/dev/app/test/widget_2_test.dart: renders item 121
+00:02 +122: /Users/dev/app/test/widget_3_test.dart: renders item 122
+00:03 +123: /Users/dev/app/test/widget_4_test.dart: renders item 123
+00:04 +124: /Users/dev/app/test/widget_5_test.dart: renders item 124
+00:05 +125: /Users/dev/app/test/widget_6_test.dart: renders item 125
+00:06 +126: /Users/dev/app/test/widget_7_test.dart: renders item 126
+00:07 +127: /Users/dev/app/test/widget_8_test.dart: renders item 127
+00:08 +128: /Users/dev/app/test/widget_9_test.dart: renders item 128
+00:09 +129: /Users/dev/app/test/widget_10_test.dart: renders item 129
+00:10 +130: /Users/dev/app/test/widget_11_test.dart: renders item 130
+00:11 +131: /Users/dev/app/test/widget_12_test.dart: renders item 131
+00:12 +132: /Users/dev/app/test/widget_13_test.dart: renders item 132
+00:13 +133: /Users/dev/app/test/widget_14_test.dart: renders item 133
+00:14 +134: /Users/dev/app/test/widget_15_test.dart: renders item 134
+00:15 +135: /Users/dev/app/test/widget_16_test.dart: renders item 135
+00:16 +136: /Users/dev/app/test/widget_0_test.dart: renders item 136
+00:17 +137: /Users/dev/app/test/widget_1_test.dart: renders item 137
+00:18 +138: /Users/dev/app/test/widget_2_test.dart: renders item 138
+00:19 +139: /Users/dev/app/test/widget_3_test.dart: renders item 139
+00:20 +140: /Users/dev/app/test/widget_4_test.dart: renders item 140
+00:21 +141: /Users/dev/app/test/widget_5_test.dart: renders item 141
+00:22 +142: /Users/dev/app/test/widget_6_test.dart: renders item 142
+00:23 +143: /Users/dev/app/test/widget_7_test.dart: renders item 143
+00:24 +144: /Users/dev/app/test/widget_8_test.dart: renders item 144
+00:25 +145: /Users/dev/app/test/widget_9_test.dart: renders item 145
+00:26 +146: /Users/dev/app/test/widget_10_test.dart: renders item 146
+00:27 +147: /Users/dev/app/test/widget_11_test.dart: renders item 147
+00:28 +148: /Users/dev/app/test/widget_12_test.dart: renders item 148
+00:29 +149: /Users/dev/app/test/widget_13_test.dart: renders item 149
+00:30 +150: /Users/dev/app/test/widget_14_test.dart: renders item 150
+00:31 +151: /Users/dev/app/test/widget_15_test.dart: renders item 151
+00:32 +152: /Users/dev/app/test/widget_16_test.dart: renders item 152
+00:33 +153: /Users/dev/app/test/widget_0_test.dart: renders item 153
+00:34 +154: /Users/dev/app/test/widget_1_test.dart: renders item 154
+00:35 +155: /Users/dev/app/test/widget_2_test.dart: renders item 155
+00:36 +156: /Users/dev/app/test/widget_3_test.dart: renders item 156
+00:37 +157: /Users/dev/app/test/widget_4_test.dart: renders item 157
+00:38 +158: /Users/dev/app/test/widget_5_test.dart: renders item 158
+00:39 +159: /Users/dev/app/test/widget_6_test.dart: renders item 159
+00:40 +160: /Users/dev/app/test/widget_7_test.dart: renders item 160
+00:41 +161: /Users/dev/app/test/widget_8_test.dart: renders item 161
+00:42 +162: /Users/dev/app/test/widget_9_test.dart: renders item 162
+00:43 +163: /Users/dev/app/test/widget_10_test.dart: renders item 163
+00:44 +164: /Users/dev/app/test/widget_11_test.dart: renders item 164
+00:45 +165: /Users/dev/app/test/widget_12_test.dart: renders item 165
+00:46 +166: /Users/dev/app/test/widget_13_test.dart: renders item 166
+00:47 +167: /Users/dev/app/test/widget_14_test.dart: renders item 167
+00:48 +168: /Users/dev/app/test/widget_15_test.dart: renders item 168
+00:49 +169: /Users/dev/app/test/widget_16_test.dart: renders item 169
+00:50 +170: /Users/dev/app/test/widget_0_test.dart: renders item 170
+00:51 +171: /Users/dev/app/test/widget_1_test.dart: renders item 171
+00:52 +172: /Users/dev/app/test/widget_2_test.dart: renders item 172
+00:53 +173: /Users/dev/app/test/widget_3_test.dart: renders item 173
+00:54 +174: /Users/dev/app/test/widget_4_test.dart: renders item 174
+00:55 +175: /Users/dev/app/test/widget_5_test.dart: renders item 175
+00:56 +176: /Users/dev/app/test/widget_6_test.dart: renders item 176
+00:57 +177: /Users/dev/app/test/widget_7_test.dart: renders item 177
+00:58 +178: /Users/dev/app/test/widget_8_test.dart: renders item 178
+00:59 +179: /Users/dev/app/test/widget_9_test.dart: renders item 179
+00:00 +180: /Users/dev/app/test/widget_10_test.dart: renders item 180
+00:41 +180 -1: /Users/dev/app/test/cart_test.dart: total includes tax [E]
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: '₹118.00'
+  Actual: '₹100.00'
+   Which: is different.
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/dev/app/test/cart_test.dart:42:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure> (package:flutter_test/src/widget_tester.dart:183:15)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +181 -1: /Users/dev/app/test/widget_11_test.dart: renders item 181
+00:02 +182 -1: /Users/dev/app/test/widget_12_test.dart: renders item 182
+00:03 +183 -1: /Users/dev/app/test/widget_13_test.dart: renders item 183
+00:04 +184 -1: /Users/dev/app/test/widget_14_test.dart: renders item 184
+00:05 +185 -1: /Users/dev/app/test/widget_15_test.dart: renders item 185
+00:06 +186 -1: /Users/dev/app/test/widget_16_test.dart: renders item 186
+00:07 +187 -1: /Users/dev/app/test/widget_0_test.dart: renders item 187
+00:08 +188 -1: /Users/dev/app/test/widget_1_test.dart: renders item 188
+00:09 +189 -1: /Users/dev/app/test/widget_2_test.dart: renders item 189
+00:10 +190 -1: /Users/dev/app/test/widget_3_test.dart: renders item 190
+00:11 +191 -1: /Users/dev/app/test/widget_4_test.dart: renders item 191
+00:12 +192 -1: /Users/dev/app/test/widget_5_test.dart: renders item 192
+00:13 +193 -1: /Users/dev/app/test/widget_6_test.dart: renders item 193
+00:14 +194 -1: /Users/dev/app/test/widget_7_test.dart: renders item 194
+00:15 +195 -1: /Users/dev/app/test/widget_8_test.dart: renders item 195
+00:16 +196 -1: /Users/dev/app/test/widget_9_test.dart: renders item 196
+00:17 +197 -1: /Users/dev/app/test/widget_10_test.dart: renders item 197
+00:18 +198 -1: /Users/dev/app/test/widget_11_test.dart: renders item 198
+00:19 +199 -1: /Users/dev/app/test/widget_12_test.dart: renders item 199
+00:20 +200 -1: /Users/dev/app/test/widget_13_test.dart: renders item 200
+00:21 +201 -1: /Users/dev/app/test/widget_14_test.dart: renders item 201
+00:22 +202 -1: /Users/dev/app/test/widget_15_test.dart: renders item 202
+00:23 +203 -1: /Users/dev/app/test/widget_16_test.dart: renders item 203
+00:24 +204 -1: /Users/dev/app/test/widget_0_test.dart: renders item 204
+00:25 +205 -1: /Users/dev/app/test/widget_1_test.dart: renders item 205
+00:26 +206 -1: /Users/dev/app/test/widget_2_test.dart: renders item 206
+00:27 +207 -1: /Users/dev/app/test/widget_3_test.dart: renders item 207
+00:28 +208 -1: /Users/dev/app/test/widget_4_test.dart: renders item 208
+00:29 +209 -1: /Users/dev/app/test/widget_5_test.dart: renders item 209
+00:30 +210 -1: /Users/dev/app/test/widget_6_test.dart: renders item 210
+00:31 +211 -1: /Users/dev/app/test/widget_7_test.dart: renders item 211
+00:32 +212 -1: /Users/dev/app/test/widget_8_test.dart: renders item 212
+00:33 +213 -1: /Users/dev/app/test/widget_9_test.dart: renders item 213
+00:34 +214 -1: /Users/dev/app/test/widget_10_test.dart: renders item 214
+00:35 +215 -1: /Users/dev/app/test/widget_11_test.dart: renders item 215
+00:36 +216 -1: /Users/dev/app/test/widget_12_test.dart: renders item 216
+00:37 +217 -1: /Users/dev/app/test/widget_13_test.dart: renders item 217
+00:38 +218 -1: /Users/dev/app/test/widget_14_test.dart: renders item 218
+00:39 +219 -1: /Users/dev/app/test/widget_15_test.dart: renders item 219
+00:40 +220 -1: /Users/dev/app/test/widget_16_test.dart: renders item 220
+00:41 +221 -1: /Users/dev/app/test/widget_0_test.dart: renders item 221
+00:42 +222 -1: /Users/dev/app/test/widget_1_test.dart: renders item 222
+00:43 +223 -1: /Users/dev/app/test/widget_2_test.dart: renders item 223
+00:44 +224 -1: /Users/dev/app/test/widget_3_test.dart: renders item 224
+00:45 +225 -1: /Users/dev/app/test/widget_4_test.dart: renders item 225
+00:46 +226 -1: /Users/dev/app/test/widget_5_test.dart: renders item 226
+00:47 +227 -1: /Users/dev/app/test/widget_6_test.dart: renders item 227
+00:48 +228 -1: /Users/dev/app/test/widget_7_test.dart: renders item 228
+00:49 +229 -1: /Users/dev/app/test/widget_8_test.dart: renders item 229
+00:50 +230 -1: /Users/dev/app/test/widget_9_test.dart: renders item 230
+00:51 +231 -1: /Users/dev/app/test/widget_10_test.dart: renders item 231
+00:52 +232 -1: /Users/dev/app/test/widget_11_test.dart: renders item 232
+00:53 +233 -1: /Users/dev/app/test/widget_12_test.dart: renders item 233
+00:54 +234 -1: /Users/dev/app/test/widget_13_test.dart: renders item 234
+00:55 +235 -1: /Users/dev/app/test/widget_14_test.dart: renders item 235
+00:56 +236 -1: /Users/dev/app/test/widget_15_test.dart: renders item 236
+00:57 +237 -1: /Users/dev/app/test/widget_16_test.dart: renders item 237
+00:58 +238 -1: /Users/dev/app/test/widget_0_test.dart: renders item 238
+00:59 +239 -1: /Users/dev/app/test/widget_1_test.dart: renders item 239
+00:52 +239 -1: Some tests failed.

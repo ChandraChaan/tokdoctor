@@ -1,0 +1,355 @@
+Running Gradle task 'assembleDebug'...
+> Task :app:preBuild0 UP-TO-DATE
+> Task :app:compileDebugKotlin1 UP-TO-DATE
+> Task :app:mergeDebugResources2 UP-TO-DATE
+> Task :app:processDebugManifest3 UP-TO-DATE
+> Task :app:dexBuilderDebug4 UP-TO-DATE
+> Task :app:preBuild5 UP-TO-DATE
+> Task :app:compileDebugKotlin6 UP-TO-DATE
+> Task :app:mergeDebugResources7 UP-TO-DATE
+> Task :app:processDebugManifest8 UP-TO-DATE
+> Task :app:dexBuilderDebug9 UP-TO-DATE
+> Task :app:preBuild10 UP-TO-DATE
+> Task :app:compileDebugKotlin11 UP-TO-DATE
+> Task :app:mergeDebugResources12 UP-TO-DATE
+> Task :app:processDebugManifest13 UP-TO-DATE
+> Task :app:dexBuilderDebug14 UP-TO-DATE
+> Task :app:preBuild15 UP-TO-DATE
+> Task :app:compileDebugKotlin16 UP-TO-DATE
+> Task :app:mergeDebugResources17 UP-TO-DATE
+> Task :app:processDebugManifest18 UP-TO-DATE
+> Task :app:dexBuilderDebug19 UP-TO-DATE
+> Task :app:preBuild20 UP-TO-DATE
+> Task :app:compileDebugKotlin21 UP-TO-DATE
+> Task :app:mergeDebugResources22 UP-TO-DATE
+> Task :app:processDebugManifest23 UP-TO-DATE
+> Task :app:dexBuilderDebug24 UP-TO-DATE
+> Task :app:preBuild25 UP-TO-DATE
+> Task :app:compileDebugKotlin26 UP-TO-DATE
+> Task :app:mergeDebugResources27 UP-TO-DATE
+> Task :app:processDebugManifest28 UP-TO-DATE
+> Task :app:dexBuilderDebug29 UP-TO-DATE
+> Task :app:preBuild30 UP-TO-DATE
+> Task :app:compileDebugKotlin31 UP-TO-DATE
+> Task :app:mergeDebugResources32 UP-TO-DATE
+> Task :app:processDebugManifest33 UP-TO-DATE
+> Task :app:dexBuilderDebug34 UP-TO-DATE
+> Task :app:preBuild35 UP-TO-DATE
+> Task :app:compileDebugKotlin36 UP-TO-DATE
+> Task :app:mergeDebugResources37 UP-TO-DATE
+> Task :app:processDebugManifest38 UP-TO-DATE
+> Task :app:dexBuilderDebug39 UP-TO-DATE
+> Task :app:preBuild40 UP-TO-DATE
+> Task :app:compileDebugKotlin41 UP-TO-DATE
+> Task :app:mergeDebugResources42 UP-TO-DATE
+> Task :app:processDebugManifest43 UP-TO-DATE
+> Task :app:dexBuilderDebug44 UP-TO-DATE
+> Task :app:preBuild45 UP-TO-DATE
+> Task :app:compileDebugKotlin46 UP-TO-DATE
+> Task :app:mergeDebugResources47 UP-TO-DATE
+> Task :app:processDebugManifest48 UP-TO-DATE
+> Task :app:dexBuilderDebug49 UP-TO-DATE
+> Task :app:preBuild50 UP-TO-DATE
+> Task :app:compileDebugKotlin51 UP-TO-DATE
+> Task :app:mergeDebugResources52 UP-TO-DATE
+> Task :app:processDebugManifest53 UP-TO-DATE
+> Task :app:dexBuilderDebug54 UP-TO-DATE
+> Task :app:preBuild55 UP-TO-DATE
+> Task :app:compileDebugKotlin56 UP-TO-DATE
+> Task :app:mergeDebugResources57 UP-TO-DATE
+> Task :app:processDebugManifest58 UP-TO-DATE
+> Task :app:dexBuilderDebug59 UP-TO-DATE
+> Task :app:preBuild60 UP-TO-DATE
+> Task :app:compileDebugKotlin61 UP-TO-DATE
+> Task :app:mergeDebugResources62 UP-TO-DATE
+> Task :app:processDebugManifest63 UP-TO-DATE
+> Task :app:dexBuilderDebug64 UP-TO-DATE
+> Task :app:preBuild65 UP-TO-DATE
+> Task :app:compileDebugKotlin66 UP-TO-DATE
+> Task :app:mergeDebugResources67 UP-TO-DATE
+> Task :app:processDebugManifest68 UP-TO-DATE
+> Task :app:dexBuilderDebug69 UP-TO-DATE
+> Task :app:preBuild70 UP-TO-DATE
+> Task :app:compileDebugKotlin71 UP-TO-DATE
+> Task :app:mergeDebugResources72 UP-TO-DATE
+> Task :app:processDebugManifest73 UP-TO-DATE
+> Task :app:dexBuilderDebug74 UP-TO-DATE
+> Task :app:preBuild75 UP-TO-DATE
+> Task :app:compileDebugKotlin76 UP-TO-DATE
+> Task :app:mergeDebugResources77 UP-TO-DATE
+> Task :app:processDebugManifest78 UP-TO-DATE
+> Task :app:dexBuilderDebug79 UP-TO-DATE
+> Task :app:preBuild80 UP-TO-DATE
+> Task :app:compileDebugKotlin81 UP-TO-DATE
+> Task :app:mergeDebugResources82 UP-TO-DATE
+> Task :app:processDebugManifest83 UP-TO-DATE
+> Task :app:dexBuilderDebug84 UP-TO-DATE
+> Task :app:preBuild85 UP-TO-DATE
+> Task :app:compileDebugKotlin86 UP-TO-DATE
+> Task :app:mergeDebugResources87 UP-TO-DATE
+> Task :app:processDebugManifest88 UP-TO-DATE
+> Task :app:dexBuilderDebug89 UP-TO-DATE
+> Task :app:preBuild90 UP-TO-DATE
+> Task :app:compileDebugKotlin91 UP-TO-DATE
+> Task :app:mergeDebugResources92 UP-TO-DATE
+> Task :app:processDebugManifest93 UP-TO-DATE
+> Task :app:dexBuilderDebug94 UP-TO-DATE
+> Task :app:preBuild95 UP-TO-DATE
+> Task :app:compileDebugKotlin96 UP-TO-DATE
+> Task :app:mergeDebugResources97 UP-TO-DATE
+> Task :app:processDebugManifest98 UP-TO-DATE
+> Task :app:dexBuilderDebug99 UP-TO-DATE
+> Task :app:preBuild100 UP-TO-DATE
+> Task :app:compileDebugKotlin101 UP-TO-DATE
+> Task :app:mergeDebugResources102 UP-TO-DATE
+> Task :app:processDebugManifest103 UP-TO-DATE
+> Task :app:dexBuilderDebug104 UP-TO-DATE
+> Task :app:preBuild105 UP-TO-DATE
+> Task :app:compileDebugKotlin106 UP-TO-DATE
+> Task :app:mergeDebugResources107 UP-TO-DATE
+> Task :app:processDebugManifest108 UP-TO-DATE
+> Task :app:dexBuilderDebug109 UP-TO-DATE
+> Task :app:preBuild110 UP-TO-DATE
+> Task :app:compileDebugKotlin111 UP-TO-DATE
+> Task :app:mergeDebugResources112 UP-TO-DATE
+> Task :app:processDebugManifest113 UP-TO-DATE
+> Task :app:dexBuilderDebug114 UP-TO-DATE
+> Task :app:preBuild115 UP-TO-DATE
+> Task :app:compileDebugKotlin116 UP-TO-DATE
+> Task :app:mergeDebugResources117 UP-TO-DATE
+> Task :app:processDebugManifest118 UP-TO-DATE
+> Task :app:dexBuilderDebug119 UP-TO-DATE
+> Task :app:preBuild120 UP-TO-DATE
+> Task :app:compileDebugKotlin121 UP-TO-DATE
+> Task :app:mergeDebugResources122 UP-TO-DATE
+> Task :app:processDebugManifest123 UP-TO-DATE
+> Task :app:dexBuilderDebug124 UP-TO-DATE
+> Task :app:preBuild125 UP-TO-DATE
+> Task :app:compileDebugKotlin126 UP-TO-DATE
+> Task :app:mergeDebugResources127 UP-TO-DATE
+> Task :app:processDebugManifest128 UP-TO-DATE
+> Task :app:dexBuilderDebug129 UP-TO-DATE
+> Task :app:preBuild130 UP-TO-DATE
+> Task :app:compileDebugKotlin131 UP-TO-DATE
+> Task :app:mergeDebugResources132 UP-TO-DATE
+> Task :app:processDebugManifest133 UP-TO-DATE
+> Task :app:dexBuilderDebug134 UP-TO-DATE
+> Task :app:preBuild135 UP-TO-DATE
+> Task :app:compileDebugKotlin136 UP-TO-DATE
+> Task :app:mergeDebugResources137 UP-TO-DATE
+> Task :app:processDebugManifest138 UP-TO-DATE
+> Task :app:dexBuilderDebug139 UP-TO-DATE
+> Task :app:preBuild140 UP-TO-DATE
+> Task :app:compileDebugKotlin141 UP-TO-DATE
+> Task :app:mergeDebugResources142 UP-TO-DATE
+> Task :app:processDebugManifest143 UP-TO-DATE
+> Task :app:dexBuilderDebug144 UP-TO-DATE
+> Task :app:preBuild145 UP-TO-DATE
+> Task :app:compileDebugKotlin146 UP-TO-DATE
+> Task :app:mergeDebugResources147 UP-TO-DATE
+> Task :app:processDebugManifest148 UP-TO-DATE
+> Task :app:dexBuilderDebug149 UP-TO-DATE
+> Task :app:preBuild150 UP-TO-DATE
+> Task :app:compileDebugKotlin151 UP-TO-DATE
+> Task :app:mergeDebugResources152 UP-TO-DATE
+> Task :app:processDebugManifest153 UP-TO-DATE
+> Task :app:dexBuilderDebug154 UP-TO-DATE
+> Task :app:preBuild155 UP-TO-DATE
+> Task :app:compileDebugKotlin156 UP-TO-DATE
+> Task :app:mergeDebugResources157 UP-TO-DATE
+> Task :app:processDebugManifest158 UP-TO-DATE
+> Task :app:dexBuilderDebug159 UP-TO-DATE
+> Task :app:preBuild160 UP-TO-DATE
+> Task :app:compileDebugKotlin161 UP-TO-DATE
+> Task :app:mergeDebugResources162 UP-TO-DATE
+> Task :app:processDebugManifest163 UP-TO-DATE
+> Task :app:dexBuilderDebug164 UP-TO-DATE
+> Task :app:preBuild165 UP-TO-DATE
+> Task :app:compileDebugKotlin166 UP-TO-DATE
+> Task :app:mergeDebugResources167 UP-TO-DATE
+> Task :app:processDebugManifest168 UP-TO-DATE
+> Task :app:dexBuilderDebug169 UP-TO-DATE
+> Task :app:preBuild170 UP-TO-DATE
+> Task :app:compileDebugKotlin171 UP-TO-DATE
+> Task :app:mergeDebugResources172 UP-TO-DATE
+> Task :app:processDebugManifest173 UP-TO-DATE
+> Task :app:dexBuilderDebug174 UP-TO-DATE
+> Task :app:preBuild175 UP-TO-DATE
+> Task :app:compileDebugKotlin176 UP-TO-DATE
+> Task :app:mergeDebugResources177 UP-TO-DATE
+> Task :app:processDebugManifest178 UP-TO-DATE
+> Task :app:dexBuilderDebug179 UP-TO-DATE
+> Task :app:preBuild180 UP-TO-DATE
+> Task :app:compileDebugKotlin181 UP-TO-DATE
+> Task :app:mergeDebugResources182 UP-TO-DATE
+> Task :app:processDebugManifest183 UP-TO-DATE
+> Task :app:dexBuilderDebug184 UP-TO-DATE
+> Task :app:preBuild185 UP-TO-DATE
+> Task :app:compileDebugKotlin186 UP-TO-DATE
+> Task :app:mergeDebugResources187 UP-TO-DATE
+> Task :app:processDebugManifest188 UP-TO-DATE
+> Task :app:dexBuilderDebug189 UP-TO-DATE
+> Task :app:preBuild190 UP-TO-DATE
+> Task :app:compileDebugKotlin191 UP-TO-DATE
+> Task :app:mergeDebugResources192 UP-TO-DATE
+> Task :app:processDebugManifest193 UP-TO-DATE
+> Task :app:dexBuilderDebug194 UP-TO-DATE
+> Task :app:preBuild195 UP-TO-DATE
+> Task :app:compileDebugKotlin196 UP-TO-DATE
+> Task :app:mergeDebugResources197 UP-TO-DATE
+> Task :app:processDebugManifest198 UP-TO-DATE
+> Task :app:dexBuilderDebug199 UP-TO-DATE
+> Task :app:preBuild200 UP-TO-DATE
+> Task :app:compileDebugKotlin201 UP-TO-DATE
+> Task :app:mergeDebugResources202 UP-TO-DATE
+> Task :app:processDebugManifest203 UP-TO-DATE
+> Task :app:dexBuilderDebug204 UP-TO-DATE
+> Task :app:preBuild205 UP-TO-DATE
+> Task :app:compileDebugKotlin206 UP-TO-DATE
+> Task :app:mergeDebugResources207 UP-TO-DATE
+> Task :app:processDebugManifest208 UP-TO-DATE
+> Task :app:dexBuilderDebug209 UP-TO-DATE
+> Task :app:preBuild210 UP-TO-DATE
+> Task :app:compileDebugKotlin211 UP-TO-DATE
+> Task :app:mergeDebugResources212 UP-TO-DATE
+> Task :app:processDebugManifest213 UP-TO-DATE
+> Task :app:dexBuilderDebug214 UP-TO-DATE
+> Task :app:preBuild215 UP-TO-DATE
+> Task :app:compileDebugKotlin216 UP-TO-DATE
+> Task :app:mergeDebugResources217 UP-TO-DATE
+> Task :app:processDebugManifest218 UP-TO-DATE
+> Task :app:dexBuilderDebug219 UP-TO-DATE
+> Task :app:preBuild220 UP-TO-DATE
+> Task :app:compileDebugKotlin221 UP-TO-DATE
+> Task :app:mergeDebugResources222 UP-TO-DATE
+> Task :app:processDebugManifest223 UP-TO-DATE
+> Task :app:dexBuilderDebug224 UP-TO-DATE
+> Task :app:preBuild225 UP-TO-DATE
+> Task :app:compileDebugKotlin226 UP-TO-DATE
+> Task :app:mergeDebugResources227 UP-TO-DATE
+> Task :app:processDebugManifest228 UP-TO-DATE
+> Task :app:dexBuilderDebug229 UP-TO-DATE
+> Task :app:preBuild230 UP-TO-DATE
+> Task :app:compileDebugKotlin231 UP-TO-DATE
+> Task :app:mergeDebugResources232 UP-TO-DATE
+> Task :app:processDebugManifest233 UP-TO-DATE
+> Task :app:dexBuilderDebug234 UP-TO-DATE
+> Task :app:preBuild235 UP-TO-DATE
+> Task :app:compileDebugKotlin236 UP-TO-DATE
+> Task :app:mergeDebugResources237 UP-TO-DATE
+> Task :app:processDebugManifest238 UP-TO-DATE
+> Task :app:dexBuilderDebug239 UP-TO-DATE
+> Task :app:preBuild240 UP-TO-DATE
+> Task :app:compileDebugKotlin241 UP-TO-DATE
+> Task :app:mergeDebugResources242 UP-TO-DATE
+> Task :app:processDebugManifest243 UP-TO-DATE
+> Task :app:dexBuilderDebug244 UP-TO-DATE
+> Task :app:preBuild245 UP-TO-DATE
+> Task :app:compileDebugKotlin246 UP-TO-DATE
+> Task :app:mergeDebugResources247 UP-TO-DATE
+> Task :app:processDebugManifest248 UP-TO-DATE
+> Task :app:dexBuilderDebug249 UP-TO-DATE
+> Task :app:preBuild250 UP-TO-DATE
+> Task :app:compileDebugKotlin251 UP-TO-DATE
+> Task :app:mergeDebugResources252 UP-TO-DATE
+> Task :app:processDebugManifest253 UP-TO-DATE
+> Task :app:dexBuilderDebug254 UP-TO-DATE
+> Task :app:preBuild255 UP-TO-DATE
+> Task :app:compileDebugKotlin256 UP-TO-DATE
+> Task :app:mergeDebugResources257 UP-TO-DATE
+> Task :app:processDebugManifest258 UP-TO-DATE
+> Task :app:dexBuilderDebug259 UP-TO-DATE
+> Task :app:preBuild260 UP-TO-DATE
+> Task :app:compileDebugKotlin261 UP-TO-DATE
+> Task :app:mergeDebugResources262 UP-TO-DATE
+> Task :app:processDebugManifest263 UP-TO-DATE
+> Task :app:dexBuilderDebug264 UP-TO-DATE
+> Task :app:preBuild265 UP-TO-DATE
+> Task :app:compileDebugKotlin266 UP-TO-DATE
+> Task :app:mergeDebugResources267 UP-TO-DATE
+> Task :app:processDebugManifest268 UP-TO-DATE
+> Task :app:dexBuilderDebug269 UP-TO-DATE
+> Task :app:preBuild270 UP-TO-DATE
+> Task :app:compileDebugKotlin271 UP-TO-DATE
+> Task :app:mergeDebugResources272 UP-TO-DATE
+> Task :app:processDebugManifest273 UP-TO-DATE
+> Task :app:dexBuilderDebug274 UP-TO-DATE
+> Task :app:preBuild275 UP-TO-DATE
+> Task :app:compileDebugKotlin276 UP-TO-DATE
+> Task :app:mergeDebugResources277 UP-TO-DATE
+> Task :app:processDebugManifest278 UP-TO-DATE
+> Task :app:dexBuilderDebug279 UP-TO-DATE
+> Task :app:preBuild280 UP-TO-DATE
+> Task :app:compileDebugKotlin281 UP-TO-DATE
+> Task :app:mergeDebugResources282 UP-TO-DATE
+> Task :app:processDebugManifest283 UP-TO-DATE
+> Task :app:dexBuilderDebug284 UP-TO-DATE
+> Task :app:preBuild285 UP-TO-DATE
+> Task :app:compileDebugKotlin286 UP-TO-DATE
+> Task :app:mergeDebugResources287 UP-TO-DATE
+> Task :app:processDebugManifest288 UP-TO-DATE
+> Task :app:dexBuilderDebug289 UP-TO-DATE
+> Task :app:preBuild290 UP-TO-DATE
+> Task :app:compileDebugKotlin291 UP-TO-DATE
+> Task :app:mergeDebugResources292 UP-TO-DATE
+> Task :app:processDebugManifest293 UP-TO-DATE
+> Task :app:dexBuilderDebug294 UP-TO-DATE
+> Task :app:preBuild295 UP-TO-DATE
+> Task :app:compileDebugKotlin296 UP-TO-DATE
+> Task :app:mergeDebugResources297 UP-TO-DATE
+> Task :app:processDebugManifest298 UP-TO-DATE
+> Task :app:dexBuilderDebug299 UP-TO-DATE
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:10:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:11:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:12:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:13:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:14:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:15:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:16:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:17:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:18:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:19:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:20:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:21:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:22:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:23:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:24:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:25:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:26:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:27:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:28:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:29:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:30:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:31:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:32:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:33:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:34:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:35:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:36:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:37:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:38:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:39:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:40:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:41:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:42:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:43:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:44:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:45:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:46:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:47:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:48:5 'setStatusBarColor' is deprecated. Deprecated in Java
+w: file:///Users/dev/app/android/app/src/main/kotlin/MainActivity.kt:49:5 'setStatusBarColor' is deprecated. Deprecated in Java
+> Task :app:compileDebugKotlin FAILED
+e: file:///Users/dev/app/android/app/src/main/kotlin/Payments.kt:88:17 Unresolved reference: UpiIntent
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> Compilation error. See log for more details.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+
+BUILD FAILED in 41s
+187 actionable tasks: 12 executed, 175 up-to-date
