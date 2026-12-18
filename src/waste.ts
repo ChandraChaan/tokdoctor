@@ -233,6 +233,9 @@ export function findWaste(data: Dataset): WasteReport {
 
     // Prompt cache thrown away and rebuilt.
     const uses1h = th.calls.some((c) => c.usage.cacheWrite1h > 0);
+    // Anthropic-style logs count cache writes separately. Where a tool doesn't (OpenAI, Gemini,
+    // most non-Claude tools), everything not read from cache was sent fresh.
+    const writesLogged = th.source !== 'codex' && th.calls.some((c) => c.usage.cacheWrite5m + c.usage.cacheWrite1h > 0);
     const ttl = uses1h ? 3_600_000 : 300_000;
     let ci2 = 0;
     for (let i = 1; i < th.calls.length; i++) {
@@ -245,7 +248,7 @@ export function findWaste(data: Dataset): WasteReport {
       }
       if (compactedBetween) continue;
       const prevCtx = contextSize(prev.usage);
-      const fresh = cur.usage.cacheWrite5m + cur.usage.cacheWrite1h + (th.source === 'codex' ? cur.usage.input : 0);
+      const fresh = cur.usage.cacheWrite5m + cur.usage.cacheWrite1h + (writesLogged ? 0 : cur.usage.input);
       if (prevCtx < 20_000 || fresh < 15_000 || fresh < 0.6 * prevCtx) continue;
       const p = data.prices.lookup(cur.model);
       if (!p) continue;
@@ -276,7 +279,7 @@ export function findWaste(data: Dataset): WasteReport {
   const bigFix: string[] = [];
   if (bigKinds.has('command'))
     bigFix.push(
-      `Run noisy commands through \`npx tokdoctor run -- <command>\`: it keeps errors and the summary and drops the noise${mobileBig ? ' (Flutter, Gradle and Xcode logs shrink the most)' : ''}. Add that line to CLAUDE.md or AGENTS.md so the agent does it too.`,
+      `Run noisy commands through \`npx tokdoctor run -- <command>\`: it keeps errors and the summary and drops the noise${mobileBig ? ' (Flutter, Gradle and Xcode logs shrink the most)' : ''}. Add that line to your agent's instructions file (CLAUDE.md, AGENTS.md, GEMINI.md…) so it does this on its own.`,
     );
   if (bigKinds.has('read')) bigFix.push('For big files, have the agent search first and read only the lines it needs.');
   if (bigKinds.has('tool')) bigFix.push('For MCP and browser tools, ask for filtered or paged results instead of full dumps.');
@@ -306,7 +309,7 @@ export function findWaste(data: Dataset): WasteReport {
       id: 'generated-files',
       title: 'Generated and vendored files read',
       what: 'The agent read files nobody should edit by hand: generated code, lock files, build output, dependencies.',
-      fix: 'Run `npx tokdoctor fix` inside the project. It blocks these paths for the agent (Claude Code read rules, .cursorignore).',
+      fix: 'Run `npx tokdoctor fix` inside the project. It blocks these paths for the agent: Claude Code read rules, plus the ignore file of any other agent set up there (Cursor, Gemini CLI, Cline, Roo, Kilo).',
       counted: true,
     },
     generated,
@@ -370,14 +373,34 @@ export function findWaste(data: Dataset): WasteReport {
   };
 }
 
+/** Instruction files the agents load into every session, per project and per user. */
+export const PROJECT_RULES_FILES = [
+  'CLAUDE.md',
+  'CLAUDE.local.md',
+  join('.claude', 'CLAUDE.md'),
+  'AGENTS.md',
+  'GEMINI.md',
+  'QWEN.md',
+  join('.github', 'copilot-instructions.md'),
+  '.clinerules',
+  '.cursorrules',
+];
+const GLOBAL_RULES_FILES = [
+  join('.claude', 'CLAUDE.md'),
+  join('.codex', 'AGENTS.md'),
+  join('.gemini', 'GEMINI.md'),
+  join('.qwen', 'QWEN.md'),
+  join('.copilot', 'copilot-instructions.md'),
+  join('.config', 'opencode', 'AGENTS.md'),
+];
+
 /** Instruction files that load into every session, with rough sizes. */
 function rulesFiles(data: Dataset): Array<{ path: string; tokens: number }> {
   const spend = new Map<string, number>();
   for (const t of data.threads) if (t.cwd) spend.set(t.cwd, (spend.get(t.cwd) ?? 0) + t.calls.reduce((s, c) => s + (c.cost ?? 0), 0));
   const cwds = [...spend.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([cwd]) => cwd);
-  const candidates = [join(homedir(), '.claude', 'CLAUDE.md'), join(homedir(), '.codex', 'AGENTS.md')];
-  for (const cwd of cwds)
-    for (const f of ['CLAUDE.md', 'CLAUDE.local.md', 'AGENTS.md', join('.claude', 'CLAUDE.md')]) candidates.push(join(cwd, f));
+  const candidates = GLOBAL_RULES_FILES.map((f) => join(homedir(), f));
+  for (const cwd of cwds) for (const f of PROJECT_RULES_FILES) candidates.push(join(cwd, f));
   const out: Array<{ path: string; tokens: number }> = [];
   for (const path of new Set(candidates)) {
     if (!existsSync(path)) continue;

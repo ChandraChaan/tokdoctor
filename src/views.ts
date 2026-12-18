@@ -189,7 +189,7 @@ export function empty(data: Dataset): string {
     '',
     `  No usage found${data.files ? ` in ${data.files} log files` : ''}.`,
     '',
-    c.gray('  Looked in ~/.claude/projects and ~/.config/claude/projects (Claude Code, or $CLAUDE_CONFIG_DIR)'),
-    c.gray('  and ~/.codex/sessions (Codex, or $CODEX_HOME). Try --days 90 for a longer window.'),
+    c.gray('  Looked for Claude Code, Codex, Gemini CLI, Qwen Code, Copilot CLI, OpenCode, Cline, Roo Code'),
+    c.gray('  and Kilo Code logs in their usual folders (README: "Supported tools"). Try --days 90 for a longer window.'),
   ].join('\n');
 }

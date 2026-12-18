@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "session_id": "1797499800000_k3x9q",
+ "source": "vscode",
+ "pid": 48213,
+ "started_at": "2026-12-17T09:30:00.000Z",
+ "status": "idle",
+ "interactive": true,
+ "provider": "anthropic",
+ "model": "claude-sonnet-4-5",
+ "cwd": "/home/dev/projects/calc",
+ "workspace_root": "/home/dev/projects/calc",
+ "enable_tools": true,
+ "enable_spawn": false,
+ "enable_teams": false,
+ "prompt": "Why does `npm test` fail? Read src/math.ts and run the tests.",
+ "metadata": {
+  "title": "Why does `npm test` fail?",
+  "sessionHistoryOrigin": {
+   "mode": "user"
+  }
+ },
+ "messages_path": "/home/dev/.cline/data/sessions/1797499800000_k3x9q/1797499800000_k3x9q.messages.json"
+}

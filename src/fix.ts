@@ -1,6 +1,7 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { CHARS_PER_TOKEN } from './sources/common.js';
+import { PROJECT_RULES_FILES } from './waste.js';
 
 
 const MANIFESTS = ['pubspec.yaml', 'package.json', 'build.gradle', 'build.gradle.kts', 'Podfile', 'Cargo.toml', 'pyproject.toml', 'go.mod'];
@@ -94,9 +95,19 @@ export interface FixPlan {
   root: string;
   rules: Array<{ label: string; pattern: string }>;
   claude: { file: string; add: string[] };
-  cursor?: { file: string; add: string[] };
+  /** Ignore files of other agents that are set up in this project. */
+  ignores: Array<{ file: string; tool: string; add: string[] }>;
   rulesFiles: Array<{ path: string; tokens: number }>;
 }
+
+/** gitignore-style files other agents read to keep files out of their context. */
+const IGNORE_FILES = [
+  { tool: 'Cursor', file: '.cursorignore', markers: ['.cursor'] },
+  { tool: 'Gemini CLI', file: '.geminiignore', markers: ['.gemini', 'GEMINI.md'] },
+  { tool: 'Cline', file: '.clineignore', markers: ['.clinerules'] },
+  { tool: 'Roo Code', file: '.rooignore', markers: ['.roo', '.roomodes'] },
+  { tool: 'Kilo Code', file: '.kilocodeignore', markers: ['.kilocode'] },
+];
 
 const claudeRule = (pattern: string) => `Read(./${pattern})`;
 const ignoreLine = (pattern: string) => pattern.replace(/^\*\*\//, '').replace(/\/\*\*$/, '/');
@@ -112,19 +123,20 @@ export function planFix(root: string): FixPlan {
   } catch {}
   const claudeAdd = rules.map((r) => claudeRule(r.pattern)).filter((r) => !existing.includes(r));
 
-  let cursor: FixPlan['cursor'];
-  const cursorFile = join(root, '.cursorignore');
-  if (existsSync(cursorFile) || existsSync(join(root, '.cursor'))) {
-    const current = existsSync(cursorFile) ? readFileSync(cursorFile, 'utf8').split(/\r?\n/).map((l) => l.trim()) : [];
-    cursor = { file: cursorFile, add: rules.map((r) => ignoreLine(r.pattern)).filter((l) => !current.includes(l)) };
+  // Only for agents the project already uses: their ignore file or settings folder is there.
+  const ignores: FixPlan['ignores'] = [];
+  for (const t of IGNORE_FILES) {
+    const file = join(root, t.file);
+    if (!existsSync(file) && !t.markers.some((m) => existsSync(join(root, m)))) continue;
+    const current = existsSync(file) ? readFileSync(file, 'utf8').split(/\r?\n/).map((l) => l.trim()) : [];
+    ignores.push({ file, tool: t.tool, add: rules.map((r) => ignoreLine(r.pattern)).filter((l) => !current.includes(l)) });
   }
 
-  const rulesFiles = ['CLAUDE.md', 'CLAUDE.local.md', 'AGENTS.md', join('.claude', 'CLAUDE.md'), '.cursorrules', join('.github', 'copilot-instructions.md')]
-    .map((f) => join(root, f))
-    .filter((f) => existsSync(f))
+  const rulesFiles = PROJECT_RULES_FILES.map((f) => join(root, f))
+    .filter((f) => existsSync(f) && statSync(f).isFile())
     .map((path) => ({ path: relative(root, path), tokens: Math.ceil(readFileSync(path, 'utf8').length / CHARS_PER_TOKEN) }));
 
-  return { root, rules, claude: { file: settingsFile, add: claudeAdd }, cursor, rulesFiles };
+  return { root, rules, claude: { file: settingsFile, add: claudeAdd }, ignores, rulesFiles };
 }
 
 export function applyFix(plan: FixPlan): string[] {
@@ -138,11 +150,12 @@ export function applyFix(plan: FixPlan): string[] {
     writeFileSync(plan.claude.file, JSON.stringify(settings, null, 2) + '\n');
     changed.push(relative(plan.root, plan.claude.file));
   }
-  if (plan.cursor?.add.length) {
-    const before = existsSync(plan.cursor.file) ? readFileSync(plan.cursor.file, 'utf8') : '';
+  for (const ig of plan.ignores) {
+    if (!ig.add.length) continue;
+    const before = existsSync(ig.file) ? readFileSync(ig.file, 'utf8') : '';
     const sep = before && !before.endsWith('\n') ? '\n' : '';
-    writeFileSync(plan.cursor.file, `${before}${sep}# added by tokdoctor\n${plan.cursor.add.join('\n')}\n`);
-    changed.push(relative(plan.root, plan.cursor.file));
+    writeFileSync(ig.file, `${before}${sep}# added by tokdoctor\n${ig.add.join('\n')}\n`);
+    changed.push(relative(plan.root, ig.file));
   }
   return changed;
 }

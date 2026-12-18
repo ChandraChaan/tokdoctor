@@ -2,14 +2,14 @@
 import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { applyFix, planFix } from './fix.js';
 import { c, int, localDay, prettyDay, tokens } from './format.js';
 import { load } from './load.js';
 import { summarize } from './summary.js';
 import { trimLog } from './trim.js';
-import type { Range, Source } from './types.js';
+import { SOURCES, type Range, type Source } from './types.js';
 import * as views from './views.js';
 import { findWaste } from './waste.js';
 import { wrappedHtml, wrappedSvg } from './wrapped.js';
@@ -36,7 +36,8 @@ ${c.bold('Options')}
   --days <n>        look back n days (default 30)
   --since <date>    start date, YYYY-MM-DD
   --month <yyyy-mm> one calendar month
-  --source <name>   claude or codex
+  --source <names>  only these tools, comma-separated: claude, codex, gemini, qwen,
+                    copilot, opencode, cline, roo, kilo
   --project <name>  only this project (folder name)
   --json            machine-readable output
   --offline         never fetch the public price list
@@ -119,7 +120,7 @@ function rangeFrom(flags: Args['flags']): Range {
 function sourcesFrom(flags: Args['flags']): Source[] | undefined {
   if (typeof flags.source !== 'string') return undefined;
   const list = flags.source.split(',').map((s) => s.trim().toLowerCase());
-  for (const s of list) if (s !== 'claude' && s !== 'codex') fail(`unknown --source "${s}" (use claude or codex)`);
+  for (const s of list) if (!SOURCES.includes(s as Source)) fail(`unknown --source "${s}" (use ${SOURCES.join(', ')})`);
   return list as Source[];
 }
 
@@ -132,6 +133,7 @@ async function analyze(args: Args) {
     offline: Boolean(args.flags.offline),
     quiet: Boolean(args.flags.json),
   });
+  if (!args.flags.json) for (const note of data.notes) process.stderr.write(`tokdoctor: ${note}\n`);
   const summary = summarize(data);
   const waste = findWaste(data);
   return { data, summary, waste };
@@ -189,7 +191,7 @@ async function fix(args: Args): Promise<number> {
   const root = resolve(typeof args.flags.dir === 'string' ? args.flags.dir : process.cwd());
   const plan = planFix(root);
   const out: string[] = [`${c.bold('tokdoctor fix')}  ${c.gray(root)}`, ''];
-  const nothing = !plan.claude.add.length && !plan.cursor?.add.length;
+  const nothing = !plan.claude.add.length && !plan.ignores.some((i) => i.add.length);
 
   if (!plan.rules.length) out.push('  No generated or vendored folders found here.');
   else if (nothing) out.push(c.green('  Already done: the agent is blocked from generated and vendored files here.'));
@@ -198,7 +200,8 @@ async function fix(args: Args): Promise<number> {
     for (const r of plan.rules) out.push(`    ${c.gray('-')} ${r.label}  ${c.gray(r.pattern)}`);
     out.push('');
     if (plan.claude.add.length) out.push(`  ${c.cyan('.claude/settings.json')}  add ${plan.claude.add.length} deny rule${plan.claude.add.length > 1 ? 's' : ''} ${c.gray('(Claude Code)')}`);
-    if (plan.cursor?.add.length) out.push(`  ${c.cyan('.cursorignore')}          add ${plan.cursor.add.length} line${plan.cursor.add.length > 1 ? 's' : ''} ${c.gray('(Cursor)')}`);
+    for (const ig of plan.ignores)
+      if (ig.add.length) out.push(`  ${c.cyan(relative(root, ig.file).padEnd(21))}  add ${ig.add.length} line${ig.add.length > 1 ? 's' : ''} ${c.gray(`(${ig.tool})`)}`);
   }
   if (plan.rulesFiles.length) {
     out.push('', '  Instruction files loaded into every session:');

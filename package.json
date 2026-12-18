@@ -1,7 +1,7 @@
 {
   "name": "tokdoctor",
-  "version": "0.1.0",
-  "description": "See where your AI coding tokens go, find the waste, and fix it. Works with Claude Code and Codex. Runs fully on your machine.",
+  "version": "0.2.0",
+  "description": "See where your AI coding tokens go, find the waste, and fix it. Works with Claude Code, Codex, Gemini CLI, Qwen Code, Copilot CLI, OpenCode, Cline, Roo Code and Kilo Code. Runs fully on your machine.",
   "type": "module",
   "bin": {
     "tokdoctor": "dist/cli.js"
@@ -23,6 +23,13 @@
   "keywords": [
     "claude-code",
     "codex",
+    "gemini-cli",
+    "qwen-code",
+    "copilot-cli",
+    "opencode",
+    "cline",
+    "roo-code",
+    "kilo-code",
     "tokens",
     "ai",
     "llm",

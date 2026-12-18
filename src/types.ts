@@ -1,9 +1,18 @@
-export type Source = 'claude' | 'codex';
+export type Source = 'claude' | 'codex' | 'gemini' | 'qwen' | 'copilot' | 'opencode' | 'cline' | 'roo' | 'kilo';
 
 export const SOURCE_LABEL: Record<Source, string> = {
   claude: 'Claude Code',
   codex: 'Codex',
+  gemini: 'Gemini CLI',
+  qwen: 'Qwen Code',
+  copilot: 'Copilot CLI',
+  opencode: 'OpenCode',
+  cline: 'Cline',
+  roo: 'Roo Code',
+  kilo: 'Kilo Code',
 };
+
+export const SOURCES = Object.keys(SOURCE_LABEL) as Source[];
 
 export interface Usage {
   input: number; // uncached input tokens
@@ -21,6 +30,8 @@ export interface ApiCall {
   fast: boolean;
   /** Filled in after prices are loaded. null = we don't know this model's price. */
   cost: number | null;
+  /** What the tool itself recorded as the cost, if it does. Used when we don't know the price. */
+  reportedCost?: number;
 }
 
 export type ToolKind = 'read' | 'write' | 'command' | 'other';

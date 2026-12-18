@@ -20,6 +20,8 @@ tokdoctor reads the logs your coding agent already keeps on your machine and ans
 
 No account, no API key, no upload. It runs locally in a second or two.
 
+Works with **Claude Code, Codex, Gemini CLI, Qwen Code, GitHub Copilot CLI, OpenCode, Cline, Roo Code and Kilo Code**, all in one report.
+
 ```
 tokdoctor  ·  last 30 days  ·  Claude Code
 
@@ -65,7 +67,7 @@ npx tokdoctor run -- flutter test
 npx tokdoctor wrapped            # a card to share
 ```
 
-Options: `--days 7`, `--since 2026-12-01`, `--month 2026-11`, `--source claude|codex`, `--project my-app`, `--json`, `--offline`.
+Options: `--days 7`, `--since 2026-12-01`, `--month 2026-11`, `--source claude,gemini` (any of `claude codex gemini qwen copilot opencode cline roo kilo`), `--project my-app`, `--json`, `--offline`.
 
 ### `run`: smaller build and test logs
 
@@ -120,29 +122,37 @@ It writes an SVG and an HTML page with a PNG download button, sized for LinkedIn
 
 ## Supported tools
 
-| Tool | Status |
-|---|---|
-| Claude Code (CLI, desktop, IDE) | ✅ usage, cost, waste |
-| OpenAI Codex CLI | ✅ usage, cost, waste |
-| Gemini CLI | help wanted |
-| GitHub Copilot CLI | help wanted |
-| OpenCode | help wanted |
+| Tool | Where tokdoctor looks | Status |
+|---|---|---|
+| Claude Code (CLI, desktop, IDE) | `~/.claude/projects`, `~/.config/claude/projects` | ✅ usage, cost, waste |
+| OpenAI Codex CLI | `~/.codex/sessions` | ✅ usage, cost, waste |
+| Gemini CLI | `~/.gemini/tmp/*/chats` | ✅ usage, cost, waste |
+| Qwen Code | `~/.qwen/projects/*/chats` | ✅ usage, cost, waste |
+| GitHub Copilot CLI | `~/.copilot/session-state` | ✅ per request from 1.0.94, session totals before that |
+| OpenCode | `~/.local/share/opencode/opencode.db` (1.x and 2.x), old `storage/` files | ✅ the database needs Node 22.13+ |
+| Cline | `~/.cline/data/sessions` (Cline 4), VS Code extension storage (Cline 3) | ✅ usage, cost, waste |
+| Roo Code | VS Code extension storage | ✅ usage, cost, waste |
+| Kilo Code | `~/.local/share/kilo/kilo.db` (7.x, Node 22.13+), VS Code extension storage (4.x–5.x) | ✅ usage, cost, waste |
 
-Adding one is a single file. See [CONTRIBUTING.md](CONTRIBUTING.md).
+"VS Code extension storage" means VS Code and the editors built on it: Insiders, Cursor, Windsurf, VSCodium, Trae, Kiro, Positron, and remote/WSL servers. Each tool's own `*_HOME` / data-dir variable is respected (`$CLAUDE_CONFIG_DIR`, `$CODEX_HOME`, `$GEMINI_CLI_HOME`, `$QWEN_HOME`, `$COPILOT_HOME`, `$OPENCODE_DB`, `$KILO_DB`, `$CLINE_DIR`, `$XDG_DATA_HOME`).
+
+Not yet: Cursor's own chat, Windsurf's own agent, Amp, Aider. Adding one is a single file. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## How accurate is it?
 
 - **Token counts** come straight from the usage your agent logs for each request.
 - **Cost** uses API list prices, so on a Pro, Max or ChatGPT plan read it as "what my limits went on". Claude prices are built in. Other models use LiteLLM's public price list, fetched once a day (`--offline` skips it).
+- **Each tool counts a little differently**, and tokdoctor evens that out: cached tokens are split from fresh input, thinking tokens count as output, and a request logged twice (Copilot checkpoints, Qwen telemetry, OpenCode's upgraded database, a Cline 3 task resumed in Cline 4) is counted once.
+- **OpenCode, Cline, Roo and Kilo** write down what each request cost. tokdoctor uses list prices when it knows the model, and the tool's own number when it doesn't.
 - **Waste** is an estimate. Tool output sizes are measured in characters (÷4 for tokens), and "trimmable" assumes a big output could fit in about 1.5k tokens. Every number shows its working in `tokdoctor waste`.
 
 ## Privacy
 
-Everything runs on your machine. tokdoctor reads `~/.claude/projects`, `~/.config/claude/projects` and `~/.codex/sessions` (or `$CLAUDE_CONFIG_DIR` / `$CODEX_HOME`). The only network request is the public price list above, and it sends nothing about you.
+Everything runs on your machine. tokdoctor only reads the folders in the table above, and never writes to them. The only network request is the public price list above, and it sends nothing about you.
 
 ## Thanks
 
-The Codex log format notes came from reading [ccusage](https://github.com/ccusage/ccusage) (MIT) and [openai/codex](https://github.com/openai/codex) (Apache-2.0). Some of the Gradle and Xcode noise rules were inspired by [RTK](https://github.com/rtk-ai/rtk) (Apache-2.0). tokdoctor's code is its own.
+I learned each log format by reading the tools' own source: [openai/codex](https://github.com/openai/codex), [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) and [QwenLM/qwen-code](https://github.com/QwenLM/qwen-code), [cline/cline](https://github.com/cline/cline), [RooCodeInc/Roo-Code](https://github.com/RooCodeInc/Roo-Code) and [Kilo-Org/kilocode-legacy](https://github.com/Kilo-Org/kilocode-legacy) (all Apache-2.0), [anomalyco/opencode](https://github.com/anomalyco/opencode) and [Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode) (MIT), and the event schema that ships with GitHub Copilot CLI. [ccusage](https://github.com/ccusage/ccusage) (MIT) was a useful second opinion on Codex and Copilot. Some of the Gradle and Xcode noise rules were inspired by [RTK](https://github.com/rtk-ai/rtk) (Apache-2.0). tokdoctor's code is its own.
 
 ## Author
 

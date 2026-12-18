@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { planFix } from '../dist/fix.js';
 import { modelName, tokens, usd } from '../dist/format.js';
 import { load } from '../dist/load.js';
-import { PriceBook } from '../dist/pricing.js';
+import { litellmPrice, normalizeModel, PriceBook } from '../dist/pricing.js';
 import { summarize } from '../dist/summary.js';
 import { trimLog } from '../dist/trim.js';
 import { commandGroup, findWaste } from '../dist/waste.js';
@@ -16,6 +16,8 @@ const fixtures = new URL('./fixtures/', import.meta.url);
 const T0 = Date.parse('2026-11-02T10:00:00Z');
 const at = (min) => new Date(T0 + min * 60_000).toISOString();
 const ALL_TIME = { since: 0, until: Date.parse('2030-01-01'), label: 'all time' };
+// OpenCode and Kilo Code keep their sessions in SQLite, which Node can read from 22.13 on.
+const sqlite = await import('node:sqlite').catch(() => null);
 
 // ---------------------------------------------------------------- fixtures
 
@@ -88,6 +90,14 @@ function codexLog() {
 
 function setupLogs() {
   const root = mkdtempSync(join(tmpdir(), 'tokdoctor-test-'));
+  // Never read the real logs of whoever runs the tests: every default location points in here.
+  const home = join(root, 'home');
+  mkdirSync(home, { recursive: true });
+  process.env.HOME = home;
+  process.env.USERPROFILE = home;
+  process.env.APPDATA = join(home, 'AppData', 'Roaming');
+  process.env.XDG_CONFIG_HOME = join(home, '.config');
+  process.env.XDG_DATA_HOME = join(home, '.local', 'share');
   const claudeDir = join(root, 'claude', 'projects', '-Users-dev-shop-app');
   mkdirSync(claudeDir, { recursive: true });
   writeFileSync(join(claudeDir, 's1.jsonl'), claudeLog());
@@ -96,6 +106,125 @@ function setupLogs() {
   writeFileSync(join(codexDir, 'rollout-2026-11-02T10-00-00-c1.jsonl'), codexLog());
   process.env.CLAUDE_CONFIG_DIR = join(root, 'claude');
   process.env.CODEX_HOME = join(root, 'codex');
+
+  // Gemini CLI: the current append-only file, plus the same session saved again by an older
+  // version (one JSON document, in the old hash-named folder). It must count once.
+  const geminiTmp = join(root, 'gemini', '.gemini', 'tmp');
+  const geminiChats = join(geminiTmp, 'todo-api', 'chats');
+  mkdirSync(geminiChats, { recursive: true });
+  const geminiLog = readFileSync(new URL('gemini/session-2026-12-18T09-14-7c3e9a41.jsonl', fixtures), 'utf8');
+  writeFileSync(join(geminiChats, 'session-2026-12-18T09-14-7c3e9a41.jsonl'), geminiLog);
+  writeFileSync(join(geminiTmp, 'todo-api', '.project_root'), '/Users/dev/projects/todo-api');
+  const legacyChats = join(geminiTmp, 'a'.repeat(64), 'chats');
+  mkdirSync(legacyChats, { recursive: true });
+  const latest = new Map();
+  let meta;
+  for (const line of geminiLog.trim().split('\n').map((l) => JSON.parse(l))) {
+    if (line.kind) meta = line;
+    else if (line.id) latest.set(line.id, line);
+  }
+  writeFileSync(join(legacyChats, 'session-2026-12-18T09-14-7c3e9a41.json'), JSON.stringify({ ...meta, messages: [...latest.values()] }, null, 2));
+  process.env.GEMINI_CLI_HOME = join(root, 'gemini');
+
+  // Qwen Code: usage on assistant records, repeated in ui_telemetry records (not to be counted).
+  const qwenChats = join(root, 'qwen', 'projects', '-Users-dev-notes-app', 'chats');
+  mkdirSync(qwenChats, { recursive: true });
+  const q = (min, type, extra) => ({ uuid: `q${min}`, sessionId: 'q1', timestamp: at(min), type, cwd: '/Users/dev/notes-app', ...extra });
+  const qwenUsage = (prompt, cached, out) => ({ promptTokenCount: prompt, cachedContentTokenCount: cached, candidatesTokenCount: out, thoughtsTokenCount: 10 });
+  const qwenLines = [
+    q(0, 'user', { message: { role: 'user', parts: [{ text: 'why is the build slow?' }] } }),
+    q(1, 'system', { subtype: 'ui_telemetry', systemPayload: { uiEvent: { 'event.name': 'qwen-code.api_response', input_token_count: 12_000 } } }),
+    q(1.1, 'assistant', {
+      model: 'qwen3-coder-plus',
+      usageMetadata: qwenUsage(12_000, 0, 90),
+      message: { role: 'model', parts: [{ functionCall: { id: 'c1', name: 'run_shell_command', args: { command: './gradlew build' } } }] },
+    }),
+    q(2, 'tool_result', { message: { role: 'user', parts: [{ functionResponse: { id: 'c1', name: 'run_shell_command', response: { output: 'w'.repeat(30_000) } } }] } }),
+    q(3, 'assistant', { model: 'qwen3-coder-plus', usageMetadata: qwenUsage(19_600, 11_900, 120), message: { role: 'model', parts: [{ text: 'Done.' }] } }),
+  ];
+  writeFileSync(join(qwenChats, 'q1.jsonl'), qwenLines.map((l) => JSON.stringify(l)).join('\n') + '\n');
+  process.env.QWEN_HOME = join(root, 'qwen');
+
+  // Copilot CLI: a current log with a record per call, and an old one (before 1.0.94) that
+  // only has the totals written at shutdown.
+  const copilotState = join(root, 'copilot', 'session-state');
+  const copilotLog = readFileSync(new URL('copilot/events.jsonl', fixtures), 'utf8');
+  mkdirSync(join(copilotState, '5d2f8a1c-3b7e-4f60-9a84-c1e2d3f4a5b6'), { recursive: true });
+  writeFileSync(join(copilotState, '5d2f8a1c-3b7e-4f60-9a84-c1e2d3f4a5b6', 'events.jsonl'), copilotLog);
+  const oldLog = copilotLog
+    .split('\n')
+    .filter((l) => !l.includes('"session.usage_record"') && !l.includes('"session.usage_checkpoint"'))
+    .join('\n')
+    .replaceAll('5d2f8a1c-3b7e-4f60-9a84-c1e2d3f4a5b6', '0ld5e551-0000-4000-8000-000000000000')
+    .replaceAll('toolu_01', 'toolu_old_');
+  mkdirSync(join(copilotState, '0ld5e551-0000-4000-8000-000000000000'), { recursive: true });
+  writeFileSync(join(copilotState, '0ld5e551-0000-4000-8000-000000000000', 'events.jsonl'), oldLog);
+  process.env.COPILOT_HOME = join(root, 'copilot');
+
+  // VS Code extension storage, where Cline 3, Roo Code and Kilo Code 5 keep their task folders.
+  const userData =
+    process.platform === 'darwin'
+      ? join(home, 'Library', 'Application Support')
+      : process.platform === 'win32'
+        ? process.env.APPDATA
+        : process.env.XDG_CONFIG_HOME;
+  const globalStorage = join(userData, 'Code', 'User', 'globalStorage');
+  cpSync(new URL('cline/v3/', fixtures), join(globalStorage, 'saoudrizwan.claude-dev'), { recursive: true });
+  // Cline 4.
+  process.env.CLINE_DIR = join(root, 'cline');
+  cpSync(new URL('cline/v4/', fixtures), join(root, 'cline', 'data', 'sessions'), { recursive: true });
+
+  // Roo Code: the same task as Roo writes it. No model per message (it's in <model> in the
+  // prompt), and tokensIn includes the cached tokens.
+  const clineTask = new URL('cline/v3/tasks/1797499800000/', fixtures);
+  const rooTask = join(globalStorage, 'rooveterinaryinc.roo-cline', 'tasks', '019b2a6e-7c41-7d2e-9a10-5f3c2b1a0e9d');
+  mkdirSync(rooTask, { recursive: true });
+  const rooUi = JSON.parse(readFileSync(new URL('ui_messages.json', clineTask), 'utf8')).map(({ modelInfo, ...m }) => {
+    if (m.say !== 'api_req_started') return m;
+    const { request, ...info } = JSON.parse(m.text);
+    return { ...m, text: JSON.stringify({ apiProtocol: 'anthropic', ...info, tokensIn: info.tokensIn + info.cacheReads + info.cacheWrites }) };
+  });
+  writeFileSync(join(rooTask, 'ui_messages.json'), JSON.stringify(rooUi));
+  const rooApi = readFileSync(new URL('api_conversation_history.json', clineTask), 'utf8')
+    .replace('/home/dev/projects/calc', '/home/dev/projects/roo-calc')
+    .replaceAll('# Current Working Directory', '# Current Workspace Directory')
+    .replaceAll('# Current Mode\\nACT MODE', '# Current Mode\\n<slug>code</slug>\\n<model>anthropic/claude-sonnet-4.5</model>');
+  writeFileSync(join(rooTask, 'api_conversation_history.json'), rooApi);
+
+  // OpenCode 2 and Kilo Code 7 (same tables as OpenCode 1), and an old OpenCode JSON session.
+  if (sqlite) {
+    const Db = sqlite.DatabaseSync ?? sqlite.Database;
+    const make = (file, sql) => {
+      mkdirSync(join(file, '..'), { recursive: true });
+      const db = new Db(file);
+      db.exec(sql);
+      db.close();
+    };
+    make(join(home, '.local', 'share', 'opencode', 'opencode.db'), readFileSync(new URL('opencode/v2.sql', fixtures), 'utf8'));
+    const kiloSql = readFileSync(new URL('opencode/v1.sql', fixtures), 'utf8')
+      .replace("'1.19.6'", "'7.9.3'")
+      .replaceAll('"type":"step-finish",', '"type":"step-finish","model":{"providerID":"anthropic","modelID":"claude-sonnet-4-6"},');
+    make(join(home, '.local', 'share', 'kilo', 'kilo.db'), kiloSql);
+  }
+  const storage = join(home, '.local', 'share', 'opencode', 'storage');
+  const put = (path, value) => {
+    mkdirSync(join(storage, path, '..'), { recursive: true });
+    writeFileSync(join(storage, path), JSON.stringify(value));
+  };
+  put('session/proj1/ses_json1.json', { id: 'ses_json1', directory: '/Users/dev/old-site', version: '1.1.4' });
+  put('message/ses_json1/msg_j1.json', {
+    id: 'msg_j1',
+    role: 'assistant',
+    modelID: 'claude-sonnet-4-5',
+    tokens: { input: 40, output: 300, reasoning: 0, cache: { read: 9_000, write: 1_000 } },
+    time: { created: Date.parse(at(0)), completed: Date.parse(at(1)) },
+  });
+  put('part/msg_j1/prt_j1.json', {
+    type: 'tool',
+    callID: 'call_j1',
+    tool: 'bash',
+    state: { status: 'completed', input: { command: 'npm run build' }, output: 'x'.repeat(8_000), time: { end: Date.parse(at(1)) } },
+  });
   return root;
 }
 
@@ -125,6 +254,33 @@ test('prices Claude usage, including cache writes and fast mode', () => {
   assert.equal(book.cost({ model: 'something-new', usage, fast: false }), null);
 });
 
+test('understands model names from every tool, and long-context prices', () => {
+  assert.equal(normalizeModel('github_copilot/claude-opus-4.5'), 'claude-opus-4-5');
+  assert.equal(normalizeModel('openrouter/anthropic/claude-sonnet-4.5'), 'claude-sonnet-4-5');
+  assert.equal(normalizeModel('models/gemini-3.1-pro-preview'), 'gemini-3.1-pro-preview');
+  assert.equal(normalizeModel('us.anthropic.claude-opus-5-5[1m]'), 'claude-opus-5-5');
+  const book = new PriceBook();
+  // Copilot writes "claude-opus-4.5": that's the $5 Opus 4.5, not the $15 Opus 4.
+  const m = { input: 1_000_000, output: 0, cacheWrite5m: 0, cacheWrite1h: 0, cacheRead: 0 };
+  assert.equal(book.cost({ model: 'claude-opus-4.5', usage: m, fast: false }), 5);
+  // Gemini 3.1 Pro doubles its input price past 200k tokens of prompt.
+  const small = { input: 100_000, output: 0, cacheWrite5m: 0, cacheWrite1h: 0, cacheRead: 0 };
+  const big = { input: 300_000, output: 0, cacheWrite5m: 0, cacheWrite1h: 0, cacheRead: 0 };
+  assert.equal(book.cost({ model: 'gemini-3.1-pro-preview', usage: small, fast: false }), 0.2);
+  assert.equal(book.cost({ model: 'gemini-3.1-pro-preview', usage: big, fast: false }), 1.2);
+  // LiteLLM entries carry their own long-context tiers.
+  const p = litellmPrice({
+    input_cost_per_token: 2.5e-6,
+    output_cost_per_token: 15e-6,
+    cache_read_input_token_cost: 0.25e-6,
+    input_cost_per_token_above_272k_tokens: 5e-6,
+    output_cost_per_token_above_272k_tokens: 22.5e-6,
+  });
+  assert.equal(p.longContext.above, 272_000);
+  assert.equal(p.longContext.price.input, 5);
+  assert.equal(p.longContext.price.cacheRead, 0.5);
+});
+
 test('reads Claude Code logs and counts each request once', async () => {
   const data = await load({ range: ALL_TIME, sources: ['claude'], offline: true, quiet: true });
   assert.equal(data.threads.length, 1);
@@ -147,11 +303,128 @@ test('reads Codex logs: cached input split out, duplicate events ignored', async
   assert.ok(t.calls.every((c) => c.cost > 0), 'gpt-5-codex should be priced offline');
 });
 
+test('reads Gemini CLI sessions: each response once, cached and thinking tokens split out', async () => {
+  const data = await load({ range: ALL_TIME, sources: ['gemini'], offline: true, quiet: true });
+  assert.equal(data.files, 2);
+  assert.equal(data.threads.length, 1, 'the old .json copy of the same session adds nothing');
+  const t = data.threads[0];
+  assert.equal(t.project, 'todo-api');
+  assert.equal(t.calls.length, 2);
+  assert.deepEqual(t.calls[0].usage, { input: 9184, cacheRead: 0, cacheWrite5m: 0, cacheWrite1h: 0, output: 58 + 147 });
+  assert.deepEqual(t.calls[1].usage, { input: 9779 - 8164, cacheRead: 8164, cacheWrite5m: 0, cacheWrite1h: 0, output: 71 + 102 });
+  assert.equal(t.calls[0].model, 'gemini-3-pro-preview');
+  assert.ok(t.calls.every((c) => c.cost > 0), 'Gemini 3 Pro should be priced offline');
+  assert.deepEqual(
+    t.tools.map((e) => [e.kind, e.target]),
+    [
+      ['read', 'package.json'],
+      ['command', 'npm test'],
+    ],
+  );
+});
+
+test('reads Qwen Code sessions without counting telemetry twice', async () => {
+  const data = await load({ range: ALL_TIME, sources: ['qwen'], offline: true, quiet: true });
+  assert.equal(data.threads.length, 1);
+  const t = data.threads[0];
+  assert.equal(t.project, 'notes-app');
+  assert.equal(t.calls.length, 2);
+  assert.deepEqual(t.calls[1].usage, { input: 7_700, cacheRead: 11_900, cacheWrite5m: 0, cacheWrite1h: 0, output: 130 });
+  assert.equal(t.tools.length, 1);
+  assert.equal(t.tools[0].target, './gradlew build');
+  assert.equal(t.tools[0].resultTokens, 7_500);
+});
+
+test('reads Copilot CLI sessions: one record per call, or the shutdown totals in older logs', async () => {
+  const data = await load({ range: ALL_TIME, sources: ['copilot'], offline: true, quiet: true });
+  const current = data.threads.find((t) => t.sessionId.startsWith('5d2f'));
+  assert.equal(current.project, 'demo-app');
+  assert.equal(current.calls.length, 4, 'the checkpoints and the shutdown repeat the same calls');
+  const sum = (k) => current.calls.reduce((a, c) => a + c.usage[k], 0);
+  assert.deepEqual([sum('input'), sum('cacheRead'), sum('cacheWrite5m'), sum('output')], [979, 56_594, 20_518, 420]);
+  assert.equal(current.calls[0].model, 'claude-sonnet-5');
+  assert.deepEqual(
+    current.tools.map((e) => [e.kind, e.target]),
+    [
+      ['read', '/home/dev/demo-app/src/config.ts'],
+      ['command', 'npm test -- --silent'],
+    ],
+  );
+  const old = data.threads.find((t) => t.sessionId.startsWith('0ld'));
+  assert.equal(old.calls.length, 1);
+  assert.deepEqual(old.calls[0].usage, { input: 979, cacheRead: 56_594, cacheWrite5m: 20_518, cacheWrite1h: 0, output: 420 });
+});
+
+test('reads Cline 3 task folders and Cline 4 sessions', async () => {
+  const data = await load({ range: ALL_TIME, sources: ['cline'], offline: true, quiet: true });
+  const v3 = data.threads.find((t) => t.sessionId === '1797499800000');
+  const v4 = data.threads.find((t) => t.sessionId === '1797499800000_k3x9q');
+  for (const t of [v3, v4]) {
+    assert.equal(t.project, 'calc');
+    assert.equal(t.calls.length, 2);
+    assert.deepEqual(t.calls[1].usage, { input: 4, cacheRead: 11_850, cacheWrite5m: 1_236, cacheWrite1h: 0, output: 142 });
+    assert.equal(t.calls[0].model, 'claude-sonnet-4-5');
+    assert.ok(Math.abs(t.calls.reduce((a, c) => a + c.cost, 0) - 0.0575955) < 1e-6, 'priced like the tool priced it');
+    assert.deepEqual(
+      t.tools.map((e) => [e.kind, e.target]),
+      [
+        ['read', 'src/math.ts'],
+        ['command', 'npm test'],
+      ],
+    );
+  }
+});
+
+test('reads Roo Code task folders: model from the prompt, cached tokens taken out of tokensIn', async () => {
+  const data = await load({ range: ALL_TIME, sources: ['roo'], offline: true, quiet: true });
+  assert.equal(data.threads.length, 1);
+  const t = data.threads[0];
+  assert.equal(t.project, 'roo-calc');
+  assert.equal(t.calls[0].model, 'anthropic/claude-sonnet-4.5');
+  assert.deepEqual(t.calls[0].usage, { input: 12, cacheRead: 0, cacheWrite5m: 11_850, cacheWrite1h: 0, output: 186 });
+  assert.ok(t.calls[0].cost > 0.04);
+});
+
+test('reads OpenCode: the 2.x database and old JSON sessions', async () => {
+  const data = await load({ range: ALL_TIME, sources: ['opencode'], offline: true, quiet: true });
+  const json = data.threads.find((t) => t.sessionId === 'ses_json1');
+  assert.equal(json.project, 'old-site');
+  assert.deepEqual(json.calls[0].usage, { input: 40, cacheRead: 9_000, cacheWrite5m: 1_000, cacheWrite1h: 0, output: 300 });
+  assert.equal(json.tools[0].target, 'npm run build');
+  assert.equal(json.tools[0].resultTokens, 2_000);
+  if (!sqlite) return;
+  const db = data.threads.find((t) => t.sessionId === 'ses_e5d0c3a1f2b4Kq8ZtW2mRv7XyP');
+  assert.equal(db.project, 'acme-api');
+  assert.equal(db.calls.length, 2);
+  assert.deepEqual(db.calls[0].usage, { input: 12, cacheRead: 0, cacheWrite5m: 14_532, cacheWrite1h: 0, output: 96 + 64 });
+  assert.deepEqual(
+    db.tools.map((e) => [e.kind, e.target]),
+    [
+      ['read', 'src/index.ts'],
+      ['command', 'npm test'],
+    ],
+  );
+});
+
+test('reads Kilo Code 7 from its database, one request per step', { skip: !sqlite && 'needs Node 22.13+' }, async () => {
+  const data = await load({ range: ALL_TIME, sources: ['kilo'], offline: true, quiet: true });
+  assert.equal(data.threads.length, 1);
+  const t = data.threads[0];
+  assert.equal(t.calls.length, 2);
+  assert.deepEqual(t.calls[1].usage, { input: 9, cacheRead: 14_532, cacheWrite5m: 1_204, cacheWrite1h: 0, output: 141 });
+  assert.equal(t.calls[0].usage.output, 96 + 64, 'reasoning counted once');
+  assert.deepEqual(
+    t.tools.map((e) => e.kind),
+    ['read', 'command'],
+  );
+});
+
 test('summarizes spend across tools', async () => {
   const data = await load({ range: ALL_TIME, offline: true, quiet: true });
   const s = summarize(data);
-  assert.equal(s.sessions, 2);
-  assert.deepEqual(s.bySource.map((b) => b.name).sort(), ['claude', 'codex']);
+  const expected = ['claude', 'cline', 'codex', 'copilot', 'gemini', 'opencode', 'qwen', 'roo', ...(sqlite ? ['kilo'] : [])].sort();
+  assert.deepEqual(s.bySource.map((b) => b.name).sort(), expected);
+  assert.equal(s.sessions, sqlite ? 12 : 10);
   assert.ok(s.cost > 0);
 });
 
